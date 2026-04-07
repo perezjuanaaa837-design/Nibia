@@ -1,48 +1,139 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Axtarget 3D Pro - Full Text & Heartbeat</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NubiaIA v1.0</title>
+
+<style>
+    body{
+        margin:0;
+        background: radial-gradient(circle at center, #0b0f1a, #02040a);
+        font-family: "Segoe UI", Arial, sans-serif;
+        color:#00eaff;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        overflow:hidden;
+    }
+
+    .panel{
+        text-align:center;
+        background: rgba(0,0,0,0.6);
+        padding:40px 60px;
+        border-radius:20px;
+        box-shadow:0 0 40px rgba(0,234,255,0.3);
+        backdrop-filter: blur(10px);
+        animation: fadeIn 1.5s ease;
+    }
+
+    h1{
+        font-size:32px;
+        margin-bottom:10px;
+        letter-spacing:2px;
+    }
+
+    .version{
+        font-size:14px;
+        opacity:0.7;
+        margin-bottom:20px;
+    }
+
+    .msg{
+        font-size:18px;
+        margin-bottom:25px;
+        color:#c7faff;
+    }
+
+    .loader{
+        width:60px;
+        height:60px;
+        border-radius:50%;
+        border:4px solid rgba(0,234,255,0.2);
+        border-top:4px solid #00eaff;
+        margin:auto;
+        animation: spin 1s linear infinite;
+    }
+
+    .contador{
+        margin-top:20px;
+        font-size:16px;
+        opacity:0.8;
+    }
+
+    .click{
+        margin-top:15px;
+        font-size:13px;
+        opacity:0.6;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    .click:hover{
+        opacity:1;
+        text-shadow:0 0 10px #00eaff;
+    }
+
+    @keyframes spin{
+        0%{ transform:rotate(0deg); }
+        100%{ transform:rotate(360deg); }
+    }
+
+    @keyframes fadeIn{
+        from{ opacity:0; transform:translateY(20px);}
+        to{ opacity:1; transform:translateY(0);}
+    }
+</style>
 </head>
+
 <body>
 
-    <div id="ui-layer">
-        <h1 class="text-3xl font-black mb-2 tracking-tighter text-white main-title">NubiaIA v1.0<span class="text-pink-500">PRO</span></h1>
-        <div class="status-badge">
-            <span id="gesture-status" class="font-mono text-white text-lg uppercase tracking-widest">Iniciando...</span>
-        </div>
+<div class="panel" onclick="efectoClick()">
+    <h1>NubiaIA</h1>
+    <div class="version">v1.0</div>
+
+    <div class="msg">
+        NubiaIA no disponible ahora<br>
+        Gracias por participar en esta prueba
     </div>
 
-    <video id="input_video" autoplay playsinline></video>
+    <div class="loader"></div>
 
-    <script id="vertexShader" type="x-shader/x-vertex">
-        attribute vec3 color;
-        varying vec3 vColor;
-        void main() {
-            vColor = color;
-            vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-            gl_PointSize = 40.0 * (1.0 / -mvPosition.z);
-            gl_Position = projectionMatrix * mvPosition;
-        }
-    </script>
+    <div class="contador">
+        Cerrando en <span id="tiempo">5</span> segundos...
+    </div>
 
-    <script id="fragmentShader" type="x-shader/x-fragment">
-        varying vec3 vColor;
-        void main() {
-            float d = distance(gl_PointCoord, vec2(0.5, 0.5));
-            if (d > 0.5) discard;
-            float glow = pow(1.0 - d * 2.0, 3.0);
-            float core = pow(1.0 - d * 2.0, 10.0);
-            gl_FragColor = vec4(mix(vColor, vec3(1.0), core), glow);
-        }
-    </script>
+    <div class="click">
+        clic para efecto
+    </div>
+</div>
 
-    <script src="script.js"></script>
+<script>
+let tiempo = 5;
+
+let contador = setInterval(()=>{
+    tiempo--;
+    document.getElementById("tiempo").textContent = tiempo;
+
+    if(tiempo <= 0){
+        clearInterval(contador);
+
+        // intento cerrar ventana
+        window.open('', '_self');
+        window.close();
+
+        // si no se puede cerrar, redirige a blanco
+        document.body.innerHTML = "";
+    }
+
+},1000);
+
+function efectoClick(){
+    document.body.style.background =
+    "radial-gradient(circle at center, #001a1f, #000000)";
+}
+</script>
+
 </body>
 </html>
