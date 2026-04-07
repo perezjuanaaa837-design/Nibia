@@ -3,136 +3,210 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>NubiaIA v1.0</title>
 
 <style>
-    body{
-        margin:0;
-        background: radial-gradient(circle at center, #0b0f1a, #02040a);
-        font-family: "Segoe UI", Arial, sans-serif;
-        color:#00eaff;
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        height:100vh;
-        overflow:hidden;
-    }
 
-    .panel{
-        text-align:center;
-        background: rgba(0,0,0,0.6);
-        padding:40px 60px;
-        border-radius:20px;
-        box-shadow:0 0 40px rgba(0,234,255,0.3);
-        backdrop-filter: blur(10px);
-        animation: fadeIn 1.5s ease;
-    }
+body{
+    margin:0;
+    height:100vh;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background:
+    radial-gradient(circle at 20% 30%, #0a1a2a, #02040a 60%);
+    color:#e8fbff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
 
-    h1{
-        font-size:32px;
-        margin-bottom:10px;
-        letter-spacing:2px;
-    }
+/* partículas suaves */
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background-image: radial-gradient(#00eaff22 1px, transparent 1px);
+background-size:40px 40px;
+animation: move 40s linear infinite;
+opacity:.4;
+}
 
-    .version{
-        font-size:14px;
-        opacity:0.7;
-        margin-bottom:20px;
-    }
+@keyframes move{
+from{transform:translate(0,0);}
+to{transform:translate(-200px,-200px);}
+}
 
-    .msg{
-        font-size:18px;
-        margin-bottom:25px;
-        color:#c7faff;
-    }
+.panel{
+    width:420px;
+    padding:40px;
+    border-radius:22px;
+    background:rgba(10,20,30,.55);
+    backdrop-filter:blur(18px);
+    box-shadow:
+    0 0 60px rgba(0,234,255,.25),
+    inset 0 0 20px rgba(0,234,255,.08);
+    text-align:center;
+    animation:fade .8s ease;
+}
 
-    .loader{
-        width:60px;
-        height:60px;
-        border-radius:50%;
-        border:4px solid rgba(0,234,255,0.2);
-        border-top:4px solid #00eaff;
-        margin:auto;
-        animation: spin 1s linear infinite;
-    }
+.logo{
+font-size:30px;
+font-weight:600;
+letter-spacing:2px;
+margin-bottom:5px;
+text-shadow:0 0 15px #00eaff88;
+}
 
-    .contador{
-        margin-top:20px;
-        font-size:16px;
-        opacity:0.8;
-    }
+.version{
+font-size:13px;
+opacity:.6;
+margin-bottom:20px;
+}
 
-    .click{
-        margin-top:15px;
-        font-size:13px;
-        opacity:0.6;
-        cursor:pointer;
-        transition:0.3s;
-    }
+.estado{
+font-size:18px;
+line-height:1.6;
+margin-bottom:25px;
+color:#c9f9ff;
+}
 
-    .click:hover{
-        opacity:1;
-        text-shadow:0 0 10px #00eaff;
-    }
+.loader{
+width:70px;
+height:70px;
+margin:auto;
+border-radius:50%;
+border:4px solid #00eaff22;
+border-top:4px solid #00eaff;
+animation:spin 1s linear infinite;
+}
 
-    @keyframes spin{
-        0%{ transform:rotate(0deg); }
-        100%{ transform:rotate(360deg); }
-    }
+@keyframes spin{
+to{transform:rotate(360deg);}
+}
 
-    @keyframes fadeIn{
-        from{ opacity:0; transform:translateY(20px);}
-        to{ opacity:1; transform:translateY(0);}
-    }
+.progress{
+height:6px;
+width:100%;
+background:#00eaff22;
+border-radius:10px;
+margin-top:20px;
+overflow:hidden;
+}
+
+.bar{
+height:100%;
+width:100%;
+background:#00eaff;
+transition:1s linear;
+}
+
+.contador{
+margin-top:12px;
+font-size:15px;
+opacity:.85;
+}
+
+.info{
+margin-top:20px;
+font-size:12px;
+opacity:.6;
+line-height:1.5;
+}
+
+footer{
+position:fixed;
+bottom:10px;
+font-size:12px;
+opacity:.5;
+text-align:center;
+width:100%;
+}
+
+footer span{
+opacity:.8;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(10px);}
+to{opacity:1;}
+}
+
+.panel:hover{
+transform:scale(1.02);
+transition:.3s;
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="panel" onclick="efectoClick()">
-    <h1>NubiaIA</h1>
-    <div class="version">v1.0</div>
+<div class="panel" onclick="clicEfecto()">
 
-    <div class="msg">
-        NubiaIA no disponible ahora<br>
-        Gracias por participar en esta prueba
-    </div>
+<div class="logo">NubiaIA</div>
+<div class="version">v1.0</div>
 
-    <div class="loader"></div>
-
-    <div class="contador">
-        Cerrando en <span id="tiempo">5</span> segundos...
-    </div>
-
-    <div class="click">
-        clic para efecto
-    </div>
+<div class="estado">
+NubiaIA no disponible ahora<br>
+Gracias por participar en esta prueba
 </div>
 
+<div class="loader"></div>
+
+<div class="progress">
+<div class="bar" id="barra"></div>
+</div>
+
+<div class="contador">
+Redirigiendo en <span id="seg">5</span> s
+</div>
+
+<div class="info">
+Estado del sistema: offline<br>
+Servidor: no disponible<br>
+Intento de conexión automático
+</div>
+
+</div>
+
+<footer>
+© 2026 Mexican Technology Solutions, S.A. de C.V.<br>
+Todos los derechos reservados
+</footer>
+
 <script>
+
 let tiempo = 5;
 
-let contador = setInterval(()=>{
-    tiempo--;
-    document.getElementById("tiempo").textContent = tiempo;
+let intervalo = setInterval(()=>{
 
-    if(tiempo <= 0){
-        clearInterval(contador);
+tiempo--;
 
-        // intento cerrar ventana
-        window.open('', '_self');
-        window.close();
+document.getElementById("seg").textContent = tiempo;
 
-        // si no se puede cerrar, redirige a blanco
-        document.body.innerHTML = "";
-    }
+document.getElementById("barra").style.width =
+(tiempo/5*100) + "%";
+
+if(tiempo <= 0){
+
+clearInterval(intervalo);
+
+window.location.href =
+"https://www.google.com";
+
+}
 
 },1000);
 
-function efectoClick(){
-    document.body.style.background =
-    "radial-gradient(circle at center, #001a1f, #000000)";
+function clicEfecto(){
+
+document.body.style.background =
+"radial-gradient(circle at 70% 40%, #001a22, #000000)";
+
 }
+
 </script>
 
 </body>
